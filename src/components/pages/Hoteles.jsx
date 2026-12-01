@@ -92,7 +92,7 @@ function Hoteles() {
                                 <p>{hotel.hotel}</p>
                                 <p>CLP$ {hotel.precio.toLocaleString("es-CL")}</p>
                                 <p>{hotel.disponible ? "Disponible" : "No disponible"}</p>
-                                <Link to={`/destinos/${destinoId}/hoteles/${hotel.id}`} className="boton">Ver Detalles</Link>
+                                <Link to={`/destinos/${destinoId}/hoteles/${hotel.id}`} className="boton">Ver detalles</Link>
                             </div>
                         </div>
                     ))}

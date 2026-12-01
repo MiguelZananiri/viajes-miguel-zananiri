@@ -94,7 +94,7 @@ function Vuelos() {
                                 <p>CLP$ {vuelo.precio.toLocaleString("es-CL")}</p>
                                 <p>Fecha: {vuelo.fecha}</p>
                                 <p>{vuelo.disponible ? "Disponible" : "No disponible"}</p>
-                                <Link to={`/destinos/${destinoId}/vuelos/${vuelo.id}`} className="boton">Ver Detalles</Link>
+                                <Link to={`/destinos/${destinoId}/vuelos/${vuelo.id}`} className="boton">Ver detalles</Link>
                             </div>
                         </div>
                     ))}

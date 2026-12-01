@@ -15,6 +15,9 @@ function Destinos() {
                     signal: controller.signal,
                 })
 
+                console.log("TEST")
+                console.log(import.meta.env.BASE_URL)
+
                 if (!response.ok) {
                     throw new Error('No se pudieron obtener los destinos')
                 }
@@ -30,8 +33,8 @@ function Destinos() {
             } catch (error) {
                 if (error.name !== 'AbortError') {
                     console.error(error)
+                    setEstaCargado(false)
                 }
-                setEstaCargado(false)
             }
         }
 

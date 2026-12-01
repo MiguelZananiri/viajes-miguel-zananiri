@@ -19,6 +19,7 @@ En este proyecto se ha utilizado MSW para simular un backend y GraphQL para reci
 - Bootstrap: Componentes de diseño responsivo.
 - MSW: Biblioteca de desarrollo para la simulacion de respuestas backend.
 - GraphQL: Lenguaje de consulta y manipulacion de datos para APIs.
+- Vitest: Framework para la ejecucion de pruebas unitarias
 
 ## Destinos
 
@@ -92,3 +93,18 @@ Una vez iniciado la terminal mostrara la direccion local el cual puedes acceder 
 
 ```text
 http://localhost:5173/
+```
+
+## Como ejecutar pruebas unitarias
+
+Para ejecutar las pruebas unitarias hay que introducir los siguientes comandos:
+
+```bash
+npm run test
+```
+
+Para verificar la cobertura de las pruebas:
+
+```bash
+npm run test:coverage
+```
