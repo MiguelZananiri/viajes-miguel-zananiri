@@ -17,11 +17,11 @@ function DetalleHotel({ hoteles }) {
 
             <div className="detalle-container">
                 <div>
-                    <h2>{hotel.hotel}</h2>
+                    <h2 data-cy="detalle-hotel">{hotel.hotel}</h2>
                     <hr />
-                    <p>Precio: ${hotel.precio.toLocaleString("es-CL")}</p>
+                    <p data-cy="detalle-precio">Precio: ${hotel.precio.toLocaleString("es-CL")}</p>
                     <hr />
-                    <p>{hotel.disponible ? "Disponible" : "No disponible"}</p>
+                    <p data-cy="detalle-disponibilidad">{hotel.disponible ? "Disponible" : "No disponible"}</p>
                 </div>
             </div>
         </>

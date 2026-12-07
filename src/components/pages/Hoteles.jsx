@@ -86,13 +86,13 @@ function Hoteles() {
             ) : (
                 <div className="hoteles-container">
                     {hoteles.map((hotel) => (
-                        <div className="hoteles" key={hotel.id}>
+                        <div className="hoteles" data-cy="hoteles" key={hotel.id}>
                             <img src={`${import.meta.env.BASE_URL}${hotel.imagen.replace(/^\//, '')}`} />
                             <div className="detalle">
-                                <p>{hotel.hotel}</p>
-                                <p>CLP$ {hotel.precio.toLocaleString("es-CL")}</p>
-                                <p>{hotel.disponible ? "Disponible" : "No disponible"}</p>
-                                <Link to={`/destinos/${destinoId}/hoteles/${hotel.id}`} className="boton">Ver detalles</Link>
+                                <p data-cy="hotel-hotel">{hotel.hotel}</p>
+                                <p data-cy="hotel-precio">CLP$ {hotel.precio.toLocaleString("es-CL")}</p>
+                                <p data-cy="hotel-disponibilidad">{hotel.disponible ? "Disponible" : "No disponible"}</p>
+                                <Link data-cy="link-detalle" to={`/destinos/${destinoId}/hoteles/${hotel.id}`} className="boton">Ver detalles</Link>
                             </div>
                         </div>
                     ))}

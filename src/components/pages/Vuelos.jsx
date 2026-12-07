@@ -87,14 +87,14 @@ function Vuelos() {
             ) : (
                 <div className="vuelos-container">
                     {vuelos.map((vuelo) => (
-                        <div className="vuelos" key={vuelo.id}>
+                        <div className="vuelos" data-cy="vuelos" key={vuelo.id}>
                             <img src={`${import.meta.env.BASE_URL}${vuelo.imagen.replace(/^\//, '')}`} />
                             <div className="detalle">
-                                <p>{vuelo.vuelo}</p>
-                                <p>CLP$ {vuelo.precio.toLocaleString("es-CL")}</p>
-                                <p>Fecha: {vuelo.fecha}</p>
-                                <p>{vuelo.disponible ? "Disponible" : "No disponible"}</p>
-                                <Link to={`/destinos/${destinoId}/vuelos/${vuelo.id}`} className="boton">Ver detalles</Link>
+                                <p data-cy="vuelo-vuelo">{vuelo.vuelo}</p>
+                                <p data-cy="vuelo-precio">CLP$ {vuelo.precio.toLocaleString("es-CL")}</p>
+                                <p data-cy="vuelo-fecha">Fecha: {vuelo.fecha}</p>
+                                <p data-cy="vuelo-disponibilidad">{vuelo.disponible ? "Disponible" : "No disponible"}</p>
+                                <Link data-cy="link-detalle" to={`/destinos/${destinoId}/vuelos/${vuelo.id}` } className="boton">Ver detalles</Link>
                             </div>
                         </div>
                     ))}

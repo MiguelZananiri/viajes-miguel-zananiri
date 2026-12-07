@@ -16,13 +16,13 @@ function DetalleVuelo({ vuelos }) {
 
             <div className="detalle-container">
                 <div>
-                    <h2>{vuelo.vuelo}</h2>
+                    <h2 data-cy="detalle-vuelo">{vuelo.vuelo}</h2>
                     <hr />
-                    <p>{vuelo.fecha}</p>
+                    <p data-cy="detalle-fecha">{vuelo.fecha}</p>
                     <hr />
-                    <p>Precio: ${vuelo.precio.toLocaleString("es-CL")}</p>
+                    <p data-cy="detalle-precio">Precio: ${vuelo.precio.toLocaleString("es-CL")}</p>
                     <hr />
-                    <p>{vuelo.disponible ? "Disponible" : "No disponible"}</p>
+                    <p data-cy="detalle-disponibilidad">{vuelo.disponible ? "Disponible" : "No disponible"}</p>
                 </div>
             </div>
         </>

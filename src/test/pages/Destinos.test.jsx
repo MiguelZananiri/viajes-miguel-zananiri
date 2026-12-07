@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import Destinos from '../../components/pages/Destinos.jsx'
-import { server } from '../../mocks/server.js'
+import { server } from '../setup.js'
 import { base } from '../../mocks/handlers.js'
 import { http, HttpResponse } from 'msw'
 
@@ -22,6 +22,11 @@ test('los destinos se renderizan correctamente', async () => {
 })
 
 test('muestra un mensaje cuando no hay destinos', async () => {
+    server.use(
+        http.get(`${base}api/destinos`, () => {
+            return HttpResponse.json([])
+        })
+    )
 
     render(
         <MemoryRouter>
@@ -71,7 +76,7 @@ test('el boton vuelos lo direcciona a la pagina vuelos', async () => {
 
     await user.click(enlaces[0])
 
-    expect(screen.getByText('VUELOS')).toBeInTheDocument
+    expect(screen.getByText('VUELOS')).toBeInTheDocument()
 })
 
 test('el boton hoteles lo direcciona a la pagina hoteles', async () => {
@@ -92,5 +97,5 @@ test('el boton hoteles lo direcciona a la pagina hoteles', async () => {
 
     await user.click(enlaces[0])
 
-    expect(screen.getByText('HOTELES')).toBeInTheDocument
+    expect(screen.getByText('HOTELES')).toBeInTheDocument()
 })

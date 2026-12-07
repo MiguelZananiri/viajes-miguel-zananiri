@@ -60,14 +60,14 @@ function Destinos() {
                 ) : (
                     <div className="destinos-container">
                         {destinos.map((destino) => (
-                            <div className="destinos" key={destino.id}>
+                            <div className="destinos" data-cy="destinos-cy" key={destino.id}>
                                 <img src={`${import.meta.env.BASE_URL}${destino.imagen.replace(/^\//, '')}`} />
                                 <div className="detalle">
-                                    <h2>{destino.ciudad}</h2>
-                                    <p>Pais: {destino.pais}</p>
-                                    <p>Actividad popular: {destino.actividadPopular}</p>
-                                    <Link to={`/destinos/${destino.id}/vuelos`} className="boton">Vuelos</Link>
-                                    <Link to={`/destinos/${destino.id}/hoteles`} className="boton">Hoteles</Link>
+                                    <h2 data-cy="destino-ciudad">{destino.ciudad}</h2>
+                                    <p data-cy="destino-pais">Pais: {destino.pais}</p>
+                                    <p data-cy="destino-actividad">Actividad popular: {destino.actividadPopular}</p>
+                                    <Link to={`/destinos/${destino.id}/vuelos`} className="boton" data-cy="link-vuelos">Vuelos</Link>
+                                    <Link to={`/destinos/${destino.id}/hoteles`} className="boton" data-cy="link-hoteles">Hoteles</Link>
                                 </div>
                             </div>
                         ))}
